@@ -1,0 +1,1480 @@
+{
+ "sdk_version": "v10.7.0",
+ "stamped_version": "v10.6.1",
+ "global": {
+  "MaximumReviveTime": 295.0,
+  "DamageRevivePenaltyCurve": "/Game/Blueprints/Soldiers/DamageRevivePenaltyCurve.DamageRevivePenaltyCurve",
+  "penalty_keys": [
+   [
+    260.0,
+    0.0,
+    "Linear"
+   ],
+   [
+    279.20001220703125,
+    160.0,
+    "Linear"
+   ],
+   [
+    459.0,
+    240.0,
+    "Linear"
+   ],
+   [
+    900.0,
+    295.0,
+    "Cubic"
+   ]
+  ],
+  "KillDamageThreshold": 900.0,
+  "BleedingHealthLossRate": 0.30000001192092896,
+  "BoneDamageModifiers": {
+   "Bip01_Head": 3.0,
+   "Bip01_R_UpperArm": 0.625,
+   "Bip01_R_Forearm": 0.42,
+   "Bip01_L_UpperArm": 0.625,
+   "Bip01_L_Forearm": 0.42,
+   "Bip01_L_Thigh": 0.625,
+   "Bip01_L_Calf": 0.5,
+   "Bip01_L_Foot": 0.42,
+   "Bip01_R_Thigh": 0.625,
+   "Bip01_R_Calf": 0.5,
+   "Bip01_R_Foot": 0.42
+  },
+  "SoldierStaticInfo": "/Game/Blueprints/Soldiers/SoldierStaticInfo.SoldierStaticInfo"
+ },
+ "labels": {
+  "MaximumReviveTime": "READ",
+  "DamageRevivePenaltyCurve": "READ (keys); meaning READ from C++ tooltip",
+  "KillDamageThreshold": "READ; meaning READ from C++ tooltip",
+  "BoneDamageModifiers": "READ",
+  "BleedingHealthLossRate": "READ",
+  "damage_type": "READ",
+  "falloff curve / Max/MinDamageToApply": "READ",
+  "which damage model applies": "UNKNOWN (curve used here)",
+  "penalty / revive window per weapon": "INFERRED (MaximumReviveTime - penalty(one-hit damage after bone multiplier))",
+  "head_penalty_until_m": "INFERRED (falloff curve read as linear in distance cm)",
+  "instant death": "INFERRED (one-hit damage >= KillDamageThreshold)",
+  "ReviveRecoveryPerSecond, WoundedHealthLossRate, HealthUponRevival, minimum time between revives": "UNKNOWN (C++ defaults, not overridden in any asset)",
+  "CumulativeRevivePenalty from earlier incaps": "UNKNOWN value; tooltip says it accumulates per incap and regenerates 1/s"
+ },
+ "weapons": [
+  {
+   "weapon": "C14 MRSWS",
+   "kit": "Sniper rifle",
+   "asset": "Rifles/BP_C14",
+   "projectile": "BP_Projectile_338",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_338",
+   "damage_type_overrides": [],
+   "falloff_curve": "C14_DamageCurve",
+   "falloff_curve_src": "BP_C14",
+   "falloff_keys_cm_dmg": [
+    [
+     80000.0,
+     165.0
+    ],
+    [
+     180000.0,
+     85.0
+    ]
+   ],
+   "MaxDamageToApply": 100.0,
+   "MaxDamageToApply_src": "BP_C14",
+   "MinDamageToApply": 50.0,
+   "MinDamageToApply_src": "BP_C14",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 100.0,
+    "MinDamageToApply": 50.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/C14_DamageCurve.C14_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0
+   },
+   "peak_body_damage": 165.0,
+   "far_body_damage": 85.0,
+   "peak_head_damage": 495.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 244.5,
+   "head_revive_window_s": 50.5,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 1779.2
+  },
+  {
+   "weapon": "Lee-Enfield No.4 MkI + No.32",
+   "kit": "Sniper rifle",
+   "asset": "Rifles/LeeEnfieldNo4/BP_LeeEnfieldNo4_Sniper",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "Mosin_DamageCurve",
+   "falloff_curve_src": "BP_LeeEnfieldNo4",
+   "falloff_keys_cm_dmg": [
+    [
+     40000.0,
+     165.0
+    ],
+    [
+     180000.0,
+     75.0
+    ]
+   ],
+   "MaxDamageToApply": 130.0,
+   "MaxDamageToApply_src": "BP_LeeEnfieldNo4",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle_SingleLoad",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 130.0,
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Blueprints/Items/DamageCurves/Mosin_DamageCurve.Mosin_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 165.0,
+   "far_body_damage": 75.0,
+   "peak_head_damage": 495.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 244.5,
+   "head_revive_window_s": 50.5,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 1618.5
+  },
+  {
+   "weapon": "Mosin Nagant M1891/30 + PU-1",
+   "kit": "Sniper rifle",
+   "asset": "Rifles/BP_Mosin_M1891_Sniper",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "Mosin_DamageCurve",
+   "falloff_curve_src": "BP_Mosin_M1891",
+   "falloff_keys_cm_dmg": [
+    [
+     40000.0,
+     165.0
+    ],
+    [
+     180000.0,
+     75.0
+    ]
+   ],
+   "MaxDamageToApply": 130.0,
+   "MaxDamageToApply_src": "BP_Mosin_M1891",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle_SingleLoad",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 130.0,
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Blueprints/Items/DamageCurves/Mosin_DamageCurve.Mosin_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 165.0,
+   "far_body_damage": 75.0,
+   "peak_head_damage": 495.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 244.5,
+   "head_revive_window_s": 50.5,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 1618.5
+  },
+  {
+   "weapon": "SV-98",
+   "kit": "Sniper rifle",
+   "asset": "Rifles/BP_SV98",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "C14_DamageCurve",
+   "falloff_curve_src": "BP_SV98",
+   "falloff_keys_cm_dmg": [
+    [
+     80000.0,
+     165.0
+    ],
+    [
+     180000.0,
+     85.0
+    ]
+   ],
+   "MaxDamageToApply": 100.0,
+   "MaxDamageToApply_src": "BP_SV98",
+   "MinDamageToApply": 50.0,
+   "MinDamageToApply_src": "BP_SV98",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 100.0,
+    "MinDamageToApply": 50.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/C14_DamageCurve.C14_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0
+   },
+   "peak_body_damage": 165.0,
+   "far_body_damage": 85.0,
+   "peak_head_damage": 495.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 244.5,
+   "head_revive_window_s": 50.5,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 1779.2
+  },
+  {
+   "weapon": "Timberwolf",
+   "kit": "Sniper rifle",
+   "asset": "Rifles/BP_TW_338_SWS",
+   "projectile": "BP_Projectile_338",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_338",
+   "damage_type_overrides": [],
+   "falloff_curve": "C14_DamageCurve",
+   "falloff_curve_src": "BP_C14",
+   "falloff_keys_cm_dmg": [
+    [
+     80000.0,
+     165.0
+    ],
+    [
+     180000.0,
+     85.0
+    ]
+   ],
+   "MaxDamageToApply": 100.0,
+   "MaxDamageToApply_src": "BP_C14",
+   "MinDamageToApply": 50.0,
+   "MinDamageToApply_src": "BP_C14",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 100.0,
+    "MinDamageToApply": 50.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/C14_DamageCurve.C14_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0
+   },
+   "peak_body_damage": 165.0,
+   "far_body_damage": 85.0,
+   "peak_head_damage": 495.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 244.5,
+   "head_revive_window_s": 50.5,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 1779.2
+  },
+  {
+   "weapon": "AR15 Wormpool + Meupold",
+   "kit": "DMR",
+   "asset": "Rifles/M16_Wormpool/BP_M16_Wormpool_Meupold_Semi",
+   "projectile": "BP_Projectile",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile",
+   "damage_type_overrides": [],
+   "falloff_curve": "M4A1_DamageCurve",
+   "falloff_curve_src": "BP_GenericRifle",
+   "falloff_keys_cm_dmg": [
+    [
+     34500.0,
+     62.0
+    ],
+    [
+     50000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M4A1_DamageCurve.M4A1_DamageCurve"
+   },
+   "peak_body_damage": 62.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 186.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 0.0,
+   "head_revive_window_s": 295.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": null
+  },
+  {
+   "weapon": "G3SG/1",
+   "kit": "DMR",
+   "asset": "Rifles/BP_G3SG1_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "G3_DamageCurve",
+   "falloff_curve_src": "BP_G3",
+   "falloff_keys_cm_dmg": [
+    [
+     2000.0,
+     120.0
+    ],
+    [
+     2100.0,
+     100.0
+    ],
+    [
+     33400.0,
+     90.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/G3_DamageCurve.G3_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 120.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 360.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 196.0,
+   "head_revive_window_s": 99.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 362.2
+  },
+  {
+   "weapon": "HK417",
+   "kit": "DMR",
+   "asset": "Rifles/BP_HK417_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "M110_DamageCurve",
+   "falloff_curve_src": "BP_HK417_Optic",
+   "falloff_keys_cm_dmg": [
+    [
+     36100.0,
+     87.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M110_DamageCurve.M110_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 87.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 261.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 8.3,
+   "head_revive_window_s": 286.7,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 363.8
+  },
+  {
+   "weapon": "KNT-76",
+   "kit": "DMR",
+   "asset": "Rifles/BP_KNT76",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "G3_DamageCurve",
+   "falloff_curve_src": "BP_KNT76",
+   "falloff_keys_cm_dmg": [
+    [
+     2000.0,
+     120.0
+    ],
+    [
+     2100.0,
+     100.0
+    ],
+    [
+     33400.0,
+     90.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/G3_DamageCurve.G3_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 120.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 360.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 196.0,
+   "head_revive_window_s": 99.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 362.2
+  },
+  {
+   "weapon": "L129A1",
+   "kit": "DMR",
+   "asset": "Rifles/BP_L129A1_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "M110_DamageCurve",
+   "falloff_curve_src": "BP_L129A1_Optic",
+   "falloff_keys_cm_dmg": [
+    [
+     36100.0,
+     87.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M110_DamageCurve.M110_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 87.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 261.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 8.3,
+   "head_revive_window_s": 286.7,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 363.8
+  },
+  {
+   "weapon": "Lee-Enfield No.4 Mk I",
+   "kit": "DMR",
+   "asset": "Rifles/LeeEnfieldNo4/BP_LeeEnfieldNo4",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "Mosin_DamageCurve",
+   "falloff_curve_src": "BP_LeeEnfieldNo4",
+   "falloff_keys_cm_dmg": [
+    [
+     40000.0,
+     165.0
+    ],
+    [
+     180000.0,
+     75.0
+    ]
+   ],
+   "MaxDamageToApply": 130.0,
+   "MaxDamageToApply_src": "BP_LeeEnfieldNo4",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle_SingleLoad",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 130.0,
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Blueprints/Items/DamageCurves/Mosin_DamageCurve.Mosin_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 165.0,
+   "far_body_damage": 75.0,
+   "peak_head_damage": 495.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 244.5,
+   "head_revive_window_s": 50.5,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 1618.5
+  },
+  {
+   "weapon": "M110 SASS",
+   "kit": "DMR",
+   "asset": "Rifles/BP_M110_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "M110_DamageCurve",
+   "falloff_curve_src": "BP_M110_Optic",
+   "falloff_keys_cm_dmg": [
+    [
+     36100.0,
+     87.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M110_DamageCurve.M110_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 87.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 261.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 8.3,
+   "head_revive_window_s": 286.7,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 363.8
+  },
+  {
+   "weapon": "M110 SASS + Suppressor",
+   "kit": "DMR",
+   "asset": "Rifles/BP_M110_Optic_Suppressed",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "M110_DamageCurve",
+   "falloff_curve_src": "BP_M110_Optic",
+   "falloff_keys_cm_dmg": [
+    [
+     36100.0,
+     87.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "TimeToStartDamageFallOff": 0.2800000011920929,
+    "DistanceToStartDamageFallOff": 5000.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M110_DamageCurve.M110_DamageCurve",
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 87.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 261.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 8.3,
+   "head_revive_window_s": 286.7,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 363.8
+  },
+  {
+   "weapon": "M16 Wormpool + Meupold",
+   "kit": "DMR",
+   "asset": "Rifles/M16_Wormpool/BP_M16_Wormpool_Meupold",
+   "projectile": "BP_Projectile",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile",
+   "damage_type_overrides": [],
+   "falloff_curve": "M4A1_DamageCurve",
+   "falloff_curve_src": "BP_GenericRifle",
+   "falloff_keys_cm_dmg": [
+    [
+     34500.0,
+     62.0
+    ],
+    [
+     50000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M4A1_DamageCurve.M4A1_DamageCurve"
+   },
+   "peak_body_damage": 62.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 186.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 0.0,
+   "head_revive_window_s": 295.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": null
+  },
+  {
+   "weapon": "M21 + Meupold",
+   "kit": "DMR",
+   "asset": "Rifles/BP_M21_Meupold",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "G3_DamageCurve",
+   "falloff_curve_src": "BP_M14",
+   "falloff_keys_cm_dmg": [
+    [
+     2000.0,
+     120.0
+    ],
+    [
+     2100.0,
+     100.0
+    ],
+    [
+     33400.0,
+     90.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/G3_DamageCurve.G3_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 120.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 360.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 196.0,
+   "head_revive_window_s": 99.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 362.2
+  },
+  {
+   "weapon": "M38",
+   "kit": "DMR",
+   "asset": "Rifles/BP_M38_DMR_Optic",
+   "projectile": "BP_Projectile",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile",
+   "damage_type_overrides": [],
+   "falloff_curve": "M4A1_DamageCurve",
+   "falloff_curve_src": "BP_GenericRifle",
+   "falloff_keys_cm_dmg": [
+    [
+     34500.0,
+     62.0
+    ],
+    [
+     50000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M4A1_DamageCurve.M4A1_DamageCurve"
+   },
+   "peak_body_damage": 62.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 186.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 0.0,
+   "head_revive_window_s": 295.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": null
+  },
+  {
+   "weapon": "M39 EMR",
+   "kit": "DMR",
+   "asset": "Rifles/BP_M39",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "G3_DamageCurve",
+   "falloff_curve_src": "BP_M39",
+   "falloff_keys_cm_dmg": [
+    [
+     2000.0,
+     120.0
+    ],
+    [
+     2100.0,
+     100.0
+    ],
+    [
+     33400.0,
+     90.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/G3_DamageCurve.G3_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 120.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 360.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 196.0,
+   "head_revive_window_s": 99.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 362.2
+  },
+  {
+   "weapon": "M39 EMR + M8541",
+   "kit": "DMR",
+   "asset": "Rifles/BP_M39_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "G3_DamageCurve",
+   "falloff_curve_src": "BP_M39",
+   "falloff_keys_cm_dmg": [
+    [
+     2000.0,
+     120.0
+    ],
+    [
+     2100.0,
+     100.0
+    ],
+    [
+     33400.0,
+     90.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/G3_DamageCurve.G3_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 120.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 360.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 196.0,
+   "head_revive_window_s": 99.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 362.2
+  },
+  {
+   "weapon": "Mosin Nagant M1891/30",
+   "kit": "DMR",
+   "asset": "Rifles/BP_Mosin_M1891",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "Mosin_DamageCurve",
+   "falloff_curve_src": "BP_Mosin_M1891",
+   "falloff_keys_cm_dmg": [
+    [
+     40000.0,
+     165.0
+    ],
+    [
+     180000.0,
+     75.0
+    ]
+   ],
+   "MaxDamageToApply": 130.0,
+   "MaxDamageToApply_src": "BP_Mosin_M1891",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle_SingleLoad",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 130.0,
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Blueprints/Items/DamageCurves/Mosin_DamageCurve.Mosin_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 165.0,
+   "far_body_damage": 75.0,
+   "peak_head_damage": 495.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 244.5,
+   "head_revive_window_s": 50.5,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 1618.5
+  },
+  {
+   "weapon": "Mosin Nagant M38",
+   "kit": "DMR",
+   "asset": "Rifles/BP_Mosin_M38Carbine",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "Mosin_DamageCurve",
+   "falloff_curve_src": "BP_Mosin_M1891",
+   "falloff_keys_cm_dmg": [
+    [
+     40000.0,
+     165.0
+    ],
+    [
+     180000.0,
+     75.0
+    ]
+   ],
+   "MaxDamageToApply": 94.0,
+   "MaxDamageToApply_src": "BP_Mosin_M38Carbine",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle_SingleLoad",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 94.0,
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Blueprints/Items/DamageCurves/Mosin_DamageCurve.Mosin_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 165.0,
+   "far_body_damage": 75.0,
+   "peak_head_damage": 495.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 244.5,
+   "head_revive_window_s": 50.5,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 1618.5
+  },
+  {
+   "weapon": "QBU-191",
+   "kit": "DMR",
+   "asset": "Rifles/QBU-191/BP_QBU-191_DMR_Parent",
+   "projectile": "BP_Projectile",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile",
+   "damage_type_overrides": [],
+   "falloff_curve": "QBZ95-1_DamageCurve",
+   "falloff_curve_src": "BP_QBU-191_DMR_Parent",
+   "falloff_keys_cm_dmg": [
+    [
+     34500.0,
+     62.0
+    ],
+    [
+     50000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/QBZ95-1_DamageCurve.QBZ95-1_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 62.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 186.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 0.0,
+   "head_revive_window_s": 295.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": null
+  },
+  {
+   "weapon": "QBU-191 + Ironsights",
+   "kit": "DMR",
+   "asset": "Rifles/QBU-191/BP_QBU-191_DMR_IronSights",
+   "projectile": "BP_Projectile",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile",
+   "damage_type_overrides": [],
+   "falloff_curve": "QBZ95-1_DamageCurve",
+   "falloff_curve_src": "BP_QBU-191_DMR_Parent",
+   "falloff_keys_cm_dmg": [
+    [
+     34500.0,
+     62.0
+    ],
+    [
+     50000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/QBZ95-1_DamageCurve.QBZ95-1_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 62.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 186.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 0.0,
+   "head_revive_window_s": 295.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": null
+  },
+  {
+   "weapon": "QBU-191 + QMK-191",
+   "kit": "DMR",
+   "asset": "Rifles/QBU-191/BP_QBU-191_DMR_Optic_QMK-191",
+   "projectile": "BP_Projectile",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile",
+   "damage_type_overrides": [],
+   "falloff_curve": "QBZ95-1_DamageCurve",
+   "falloff_curve_src": "BP_QBU-191_DMR_Parent",
+   "falloff_keys_cm_dmg": [
+    [
+     34500.0,
+     62.0
+    ],
+    [
+     50000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/QBZ95-1_DamageCurve.QBZ95-1_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 62.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 186.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 0.0,
+   "head_revive_window_s": 295.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": null
+  },
+  {
+   "weapon": "QBU-191 + QMK-191 + Suppressor",
+   "kit": "DMR",
+   "asset": "Rifles/QBU-191/BP_QBU-191_DMR_Optic_QMK-191_Suppressor",
+   "projectile": "BP_Projectile",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile",
+   "damage_type_overrides": [],
+   "falloff_curve": "QBZ95-1_DamageCurve",
+   "falloff_curve_src": "BP_QBU-191_DMR_Parent",
+   "falloff_keys_cm_dmg": [
+    [
+     34500.0,
+     62.0
+    ],
+    [
+     50000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/QBZ95-1_DamageCurve.QBZ95-1_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 62.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 186.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 0.0,
+   "head_revive_window_s": 295.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": null
+  },
+  {
+   "weapon": "QBU-88",
+   "kit": "DMR",
+   "asset": "Rifles/BP_QBU-88_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "QBU-88_DamageCurve",
+   "falloff_curve_src": "BP_QBU-88_Parent",
+   "falloff_keys_cm_dmg": [
+    [
+     44700.0,
+     94.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": 85.0,
+   "MaxDamageToApply_src": "BP_QBU-88_Parent",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 85.0,
+    "TimeToStartDamageFallOff": 0.6000000238418579,
+    "DamageFallOffRate": 124.5,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/QBU-88_DamageCurve.QBU-88_DamageCurve",
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 94.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 282.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 161.2,
+   "head_revive_window_s": 133.8,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 490.9
+  },
+  {
+   "weapon": "QBU88",
+   "kit": "DMR",
+   "asset": "Rifles/BP_QBU-88_Parent",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "QBU-88_DamageCurve",
+   "falloff_curve_src": "BP_QBU-88_Parent",
+   "falloff_keys_cm_dmg": [
+    [
+     44700.0,
+     94.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": 85.0,
+   "MaxDamageToApply_src": "BP_QBU-88_Parent",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 85.0,
+    "TimeToStartDamageFallOff": 0.6000000238418579,
+    "DamageFallOffRate": 124.5,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/QBU-88_DamageCurve.QBU-88_DamageCurve",
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 94.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 282.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 161.2,
+   "head_revive_window_s": 133.8,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 490.9
+  },
+  {
+   "weapon": "SKS + PU",
+   "kit": "DMR",
+   "asset": "Rifles/BP_SKS_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "SKS_DamageCurve",
+   "falloff_curve_src": "BP_SKS",
+   "falloff_keys_cm_dmg": [
+    [
+     22000.0,
+     72.0
+    ],
+    [
+     40000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle_SingleLoad",
+   "weapon_damage_fields": {
+    "DamageFallOffRate": 88.0,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/SKS_DamageCurve.SKS_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 72.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 216.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 0.0,
+   "head_revive_window_s": 295.0,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": null
+  },
+  {
+   "weapon": "SVD",
+   "kit": "DMR",
+   "asset": "Rifles/SVD/BP_SVD_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "SVD_DamageCurve",
+   "falloff_curve_src": "BP_SVD_Optic",
+   "falloff_keys_cm_dmg": [
+    [
+     44700.0,
+     94.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": 85.0,
+   "MaxDamageToApply_src": "BP_SVD_Optic",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 85.0,
+    "TimeToStartDamageFallOff": 0.6000000238418579,
+    "DamageFallOffRate": 124.5,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/SVD_DamageCurve.SVD_DamageCurve",
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 94.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 282.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 161.2,
+   "head_revive_window_s": 133.8,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 490.9
+  },
+  {
+   "weapon": "SVDM",
+   "kit": "DMR",
+   "asset": "Rifles/SVD/BP_SVDM_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "SVD_DamageCurve",
+   "falloff_curve_src": "BP_SVD_Optic",
+   "falloff_keys_cm_dmg": [
+    [
+     44700.0,
+     94.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": 85.0,
+   "MaxDamageToApply_src": "BP_SVD_Optic",
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "MaxDamageToApply": 85.0,
+    "TimeToStartDamageFallOff": 0.6000000238418579,
+    "DamageFallOffRate": 124.5,
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/SVD_DamageCurve.SVD_DamageCurve",
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 94.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 282.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 161.2,
+   "head_revive_window_s": 133.8,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 490.9
+  },
+  {
+   "weapon": "UAR-10",
+   "kit": "DMR",
+   "asset": "Rifles/UAR-10/BP_UAR-10_Irons",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "M110_DamageCurve",
+   "falloff_curve_src": "BP_UAR-10_Irons",
+   "falloff_keys_cm_dmg": [
+    [
+     36100.0,
+     87.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M110_DamageCurve.M110_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 87.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 261.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 8.3,
+   "head_revive_window_s": 286.7,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 363.8
+  },
+  {
+   "weapon": "UAR-10 + Optic",
+   "kit": "DMR",
+   "asset": "Rifles/UAR-10/BP_UAR-10_Optic",
+   "projectile": "BP_Projectile_7_62mm",
+   "damage_type": "BP_SmallArms_DamageType",
+   "damage_type_src": "BP_Projectile_7_62mm",
+   "damage_type_overrides": [],
+   "falloff_curve": "M110_DamageCurve",
+   "falloff_curve_src": "BP_UAR-10_Irons",
+   "falloff_keys_cm_dmg": [
+    [
+     36100.0,
+     87.0
+    ],
+    [
+     80000.0,
+     35.0
+    ]
+   ],
+   "MaxDamageToApply": null,
+   "MaxDamageToApply_src": null,
+   "MinDamageToApply": 35.0,
+   "MinDamageToApply_src": "BP_GenericRifle",
+   "weapon_damage_fields": {
+    "DamageFalloffCurve": "/Game/Gameplay/DamageCurves/M110_DamageCurve.M110_DamageCurve",
+    "TimeToStartDamageFallOff": 0.3400000035762787,
+    "DamageFallOffRate": 44.0,
+    "MinDamageToApply": 35.0
+   },
+   "peak_body_damage": 87.0,
+   "far_body_damage": 35.0,
+   "peak_head_damage": 261.0,
+   "body_penalty_s": 0.0,
+   "body_revive_window_s": 295.0,
+   "body_instant_death": false,
+   "head_penalty_s": 8.3,
+   "head_revive_window_s": 286.7,
+   "head_instant_death": false,
+   "head_far_penalty_s": 0.0,
+   "head_far_revive_window_s": 295.0,
+   "head_far_instant_death": false,
+   "head_penalty_until_m": 363.8
+  }
+ ]
+}
