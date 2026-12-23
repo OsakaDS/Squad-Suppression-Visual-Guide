@@ -52,6 +52,14 @@ def eval_curve(keys, x):
                 raise ValueError(f'segment from {t0} uses {m0}; add cubic evaluation')
             return v0 + (v1 - v0) * (x - t0) / (t1 - t0)
 
+def cm_where(keys, dmg):
+    """distance at which a falling (linear) falloff curve reaches dmg"""
+    if keys[0][1] <= dmg: return keys[0][0]
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        if v0 > dmg >= v1:
+            return t0 + (t1 - t0) * (v0 - dmg) / (v0 - v1)
+    return keys[-1][0]
+
 def struct_array(pkg, prop):
     v = prop['value']; o, end = v['raw_range']; out = []
     for _ in range(v['count']):
@@ -98,7 +106,7 @@ def main():
         dt = pres.get('DamageTypeToApply', (None, None))
         dtres = squad.merged(dt[0])[0] if dt[0] else {}
         fc = wc.get('DamageFalloffCurve', (None, None))
-        fkeys = [(k['time'], k['value']) for k in read_curve(squad.asset_path(fc[0]))[1]] if fc[0] else []
+        fkeys = [(k['time'], round(k['value'], 3)) for k in read_curve(squad.asset_path(fc[0]))[1]] if fc[0] else []
         mx = wc.get('MaxDamageToApply', (None, None)); mn = wc.get('MinDamageToApply', (None, None))
         peak = max(v for _, v in fkeys) if fkeys else None
         far = fkeys[-1][1] if fkeys else None
@@ -121,6 +129,9 @@ def main():
             r[f'{part}_penalty_s'] = round(pen, 1)
             r[f'{part}_revive_window_s'] = round(max(g['MaximumReviveTime'] - pen, 0.0), 1)
             r[f'{part}_instant_death'] = dmg >= g['KillDamageThreshold']
+        # range (m) out to which a headshot still lands in the penalty curve (damage > its first key)
+        need = g['penalty_keys'][0][0] / head
+        r['head_penalty_until_m'] = None if not fkeys or peak <= need else round(cm_where(fkeys, need) / 100, 1)
         rows.append(r)
     rows.sort(key=lambda r: (r['kit'] != 'Sniper rifle', r['weapon']))
 
@@ -134,6 +145,7 @@ def main():
         'falloff curve / Max/MinDamageToApply': 'READ',
         'which damage model applies': 'UNKNOWN (curve used here)',
         'penalty / revive window per weapon': 'INFERRED (MaximumReviveTime - penalty(one-hit damage after bone multiplier))',
+        'head_penalty_until_m': 'INFERRED (falloff curve read as linear in distance cm)',
         'instant death': 'INFERRED (one-hit damage >= KillDamageThreshold)',
         'ReviveRecoveryPerSecond, WoundedHealthLossRate, HealthUponRevival, minimum time between revives': 'UNKNOWN (C++ defaults, not overridden in any asset)',
         'CumulativeRevivePenalty from earlier incaps': 'UNKNOWN value; tooltip says it accumulates per incap and regenerates 1/s',
@@ -145,7 +157,7 @@ def main():
     cols = ['weapon', 'kit', 'damage_type', 'falloff_curve', 'peak_body_damage', 'far_body_damage',
             'MaxDamageToApply', 'MinDamageToApply',
             'body_revive_window_s', 'peak_head_damage', 'head_penalty_s', 'head_revive_window_s',
-            'head_far_revive_window_s', 'head_instant_death',
+            'head_far_revive_window_s', 'head_penalty_until_m', 'head_instant_death',
             'max_revive_time_s', 'kill_damage_threshold', 'source', 'label']
     src = (f"{nm(g['SoldierStaticInfo'])}.MaximumReviveTime; {nm(g['DamageRevivePenaltyCurve'])}; "
            f"BP_MutableSoldier.KillDamageThreshold/BoneDamageModifiers; weapon WeaponConfig.DamageFalloffCurve; "
