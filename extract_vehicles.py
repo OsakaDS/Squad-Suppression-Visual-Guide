@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import squad
 
 VEH = os.path.join(SDK_CONTENT, 'Vehicles/')
-SKIP = re.compile(r'turret|reticle|wreck|destroy|seat|anim|camera|widget|hud|scope|sight|mesh|skin', re.I)
+SKIP = re.compile(r'turret|reticle|wreck|destroy|seat|anim|camera|widget|hud|scope|sight|mesh|skin|cinematic', re.I)
 
 def txt(v):
     return v.get('text') if isinstance(v, dict) else None
